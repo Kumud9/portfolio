@@ -1,0 +1,1 @@
+export default{content:["./index.html","./src/**/*.{js,jsx}"],theme:{extend:{colors:{void:"#05070D",navy:"#0B1428",blue:"#287BFF",cyan:"#74D9FF",ink:"#EAF5FF",violet:"#795BFF"},fontFamily:{head:['"Space Grotesk"',"sans-serif"],sans:["Inter","sans-serif"],mono:['"JetBrains Mono"',"monospace"]}}}}
