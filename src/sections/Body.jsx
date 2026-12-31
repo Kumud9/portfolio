@@ -7,6 +7,7 @@ export function About(){return <Ignite><section id="about" className="grid md:gr
  <div className="flex gap-3"><Btn href={links.github}>GitHub</Btn><Btn href={links.linkedin}>LinkedIn</Btn></div></div>
  <Mirror/></section></Ignite>}
 export function Journey(){const calm=useReducedMotion();return <section id="journey"><h2>The path of a sorcerer</h2>
+ <p className="kenjaku-hint"><span className="kenjaku-hint-dot" aria-hidden="true"/>Tap on Kenjaku to greet</p>
  <KenjakuGuide items={journey} renderCard={(j,i,refCb)=><motion.li key={j.tag} className={"jitem "+(i%2?"right":"left")} initial={calm?false:{opacity:0,x:i%2?60:-60}} whileInView={{opacity:1,x:0}} viewport={{once:true,margin:"-80px"}} transition={{duration:.7,ease:"easeOut"}}>
   <span className="node" aria-hidden="true"/><article ref={refCb} className="jcard"><div className="flex items-center justify-between gap-3"><span className="font-mono text-xs text-cyan">{j.tag}</span>{j.date&&<span className="font-mono text-xs text-ink/50">{j.date}</span>}</div>
    <h3>{j.title}</h3><p>{j.text}</p>{j.stat&&<div className="jstat"><strong>{j.stat.value}</strong><span>{j.stat.label}</span></div>}</article></motion.li>}/></section>}

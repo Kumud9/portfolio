@@ -150,7 +150,7 @@ export default function KenjakuGuide({items,renderCard}){
    const fin=finaleRef.current;
    if(cards.length<items.length||!fin)return null;
    const vw=innerWidth,isMobile=vw<768;
-   const charW=isMobile?64:86;
+   const charW=isMobile?82:112;
    const charH=charW*(225/180);
 
    const boxes=cards.map(c=>relBox(c,stage));
@@ -194,7 +194,7 @@ export default function KenjakuGuide({items,renderCard}){
   }
 
   let metrics=measure();
-  let targetP=0,curP=0,targetOpen=0,curOpen=0,raf=0,active=false;
+  let targetP=0,curP=0,targetOpen=0,curOpen=0,raf=0,active=false,lastTime=performance.now();
   let lastKey="",lastRevealed=false,hasEntered=false;
 
   const applyFrame=(p,open)=>{
@@ -205,9 +205,9 @@ export default function KenjakuGuide({items,renderCard}){
 
    moverRef.current.style.transform=`translate3d(${res.x.toFixed(2)}px, ${res.y.toFixed(2)}px, 0) scale(${res.sx.toFixed(3)}, ${res.sy.toFixed(3)}) rotate(${res.rot.toFixed(2)}deg)`;
 
-   const qOpen=Math.round(open*40)/40;
-   const qSway=Math.round(res.sway*2)/2;
-   const qRun=Math.round(res.runPhase*24)/24;
+   const qOpen=Math.round(open*30)/30;
+   const qSway=Math.round(res.sway);
+   const qRun=Math.round(res.runPhase*16)/16;
    const key=`${res.pose}|${res.expr}|${res.facing}|${res.front}|${qOpen}|${qSway}|${qRun}`;
    if(key!==lastKey){
     lastKey=key;
@@ -221,19 +221,23 @@ export default function KenjakuGuide({items,renderCard}){
    }
   };
 
-  const tick=()=>{
+  const tick=now=>{
+   const dt=Math.min(.05,Math.max(.001,(now-lastTime)/1000));
+   lastTime=now;
+   const kPos=1-Math.exp(-9*dt);
+   const kOpen=1-Math.exp(-8*dt);
    const dp=targetP-curP,doAmt=targetOpen-curOpen;
-   if(Math.abs(dp)>.0006)curP+=dp*.2;else curP=targetP;
-   if(Math.abs(doAmt)>.002)curOpen+=doAmt*.16;else curOpen=targetOpen;
+   if(Math.abs(dp)>.0004)curP+=dp*kPos;else curP=targetP;
+   if(Math.abs(doAmt)>.0015)curOpen+=doAmt*kOpen;else curOpen=targetOpen;
    applyFrame(curP,curOpen);
-   if(Math.abs(targetP-curP)>.0006||Math.abs(targetOpen-curOpen)>.002){
+   if(Math.abs(targetP-curP)>.0004||Math.abs(targetOpen-curOpen)>.0015){
     raf=requestAnimationFrame(tick);
    }else{
     raf=0;
    }
   };
 
-  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){lastTime=performance.now();raf=requestAnimationFrame(tick)}};
   const onResize=()=>{metrics=measure();applyFrame(curP,curOpen);ScrollTrigger.refresh()};
   addEventListener("resize",onResize);
 
@@ -250,8 +254,8 @@ export default function KenjakuGuide({items,renderCard}){
 
   const st=ScrollTrigger.create({
    trigger:stage,
-   start:"top 68%",
-   end:"bottom 90%",
+   start:"top 75%",
+   end:"bottom 88%",
    invalidateOnRefresh:true,
    onEnter:()=>{active=true;metrics=measure()},
    onEnterBack:()=>{active=true;metrics=measure()},

@@ -172,9 +172,11 @@ background:radial-gradient(circle,#EAF5FF 0 3%,transparent 4% 13%,#74D9FF 14% 15
 .plain-stat strong{display:block;font:700 2.6rem/1 "Space Grotesk",sans-serif;color:#EAF5FF}
 .plain-stat span{font:.7rem "JetBrains Mono",monospace;color:#74D9FF;text-transform:uppercase;letter-spacing:.12em}
 /* Chibi Kenjaku companion & final sorcerer reveal */
+.kenjaku-hint{display:inline-flex;align-items:center;gap:.55rem;margin:-1.65rem 0 1.75rem;padding:.35rem .85rem;border-radius:999px;border:1px solid #74D9FF44;background:rgba(11,20,40,.72);font:500 .75rem "JetBrains Mono",monospace;letter-spacing:.08em;color:#74D9FF}
+.kenjaku-hint-dot{width:7px;height:7px;border-radius:50%;background:#74D9FF;box-shadow:0 0 10px #74D9FF}
 .journey-stage{position:relative}
-.journey-with-guide{gap:5.25rem;padding-top:4.5rem}
-@media(min-width:768px){.journey-with-guide{row-gap:7.25rem;column-gap:4rem;padding-top:5.5rem}}
+.journey-with-guide{gap:6.25rem;padding-top:6rem}
+@media(min-width:768px){.journey-with-guide{row-gap:8.75rem;column-gap:4rem;padding-top:7.75rem}}
 .kenjaku-mover{position:absolute;left:0;top:0;z-index:20;pointer-events:none;transform-origin:50% 100%;opacity:0;will-change:transform}
 .kenjaku-mover.is-entered,.kenjaku-mover.is-calm{opacity:1;transition:opacity .25s ease-out}
 .kenjaku-btn{display:block;width:100%;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;transform-origin:50% 100%}
@@ -184,13 +186,13 @@ background:radial-gradient(circle,#EAF5FF 0 3%,transparent 4% 13%,#74D9FF 14% 15
 @keyframes kenjaku-enter{0%{transform:translateY(-22px) scale(.42,.42)}45%{transform:translateY(2px) scale(1.14,.84)}72%{transform:translateY(-6px) scale(.95,1.06)}100%{transform:translateY(0) scale(1,1)}}
 .kenjaku-wave-arm{animation:kenjaku-wave .38s ease-in-out infinite alternate}
 @keyframes kenjaku-wave{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
-.satoru-cloud{position:absolute;left:50%;bottom:calc(100% - 4px);width:106px;margin-left:-53px;pointer-events:none;z-index:30;filter:drop-shadow(0 6px 14px rgba(5,7,13,.55))}
+.satoru-cloud{position:absolute;left:50%;bottom:calc(100% - 4px);width:118px;margin-left:-59px;pointer-events:none;z-index:30;filter:drop-shadow(0 6px 14px rgba(5,7,13,.55))}
 .satoru-cloud-svg{display:block;width:100%;height:auto}
 .satoru-cloud-text{position:absolute;inset:0 0 18% 0;display:grid;place-items:center;font:700 .9rem/1 "Space Grotesk",sans-serif;letter-spacing:.03em;color:#0B1428;text-transform:lowercase}
 .kenjaku-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(5,7,13,.68))}
-.sorcerer-finale{position:relative;max-width:48rem;margin:3.5rem auto 0;border-radius:1.5rem;border:1px solid #795BFF44;background:linear-gradient(145deg,#0B1428ee,#070b18f5);box-shadow:0 0 36px #795BFF1e,inset 0 0 28px #287BFF14;padding:7.25rem 1.5rem 2rem;text-align:center;transition:border-color .5s ease,box-shadow .5s ease}
+.sorcerer-finale{position:relative;max-width:48rem;margin:4.5rem auto 0;border-radius:1.5rem;border:1px solid #795BFF44;background:linear-gradient(145deg,#0B1428ee,#070b18f5);box-shadow:0 0 36px #795BFF1e,inset 0 0 28px #287BFF14;padding:8.5rem 1.5rem 2rem;text-align:center;transition:border-color .5s ease,box-shadow .5s ease}
 .sorcerer-finale.is-revealed{border-color:#74D9FF88;box-shadow:0 0 56px #795BFF44,0 0 28px #287BFF33}
-@media(min-width:768px){.sorcerer-finale{padding:2.25rem 2.5rem 2.25rem 9.25rem;text-align:left}}
+@media(min-width:768px){.sorcerer-finale{padding:2.25rem 2.5rem 2.25rem 10.5rem;text-align:left}}
 .sorcerer-quote{font:700 clamp(1.3rem,2.4vw,1.8rem)/1.3 "Space Grotesk",sans-serif;color:#EAF5FF;margin-top:.55rem;text-shadow:0 0 22px rgba(116,217,255,.28)}
 .sorcerer-subquote{font-size:1.05rem;line-height:1.6;color:#EAF5FFBF;margin-top:.5rem}
 .sorcerer-finale .btn{background:linear-gradient(90deg,#287BFF,#795BFF);border-color:#74D9FF;color:#EAF5FF;box-shadow:0 0 28px #287BFF66,0 0 18px #795BFF44;letter-spacing:.04em}

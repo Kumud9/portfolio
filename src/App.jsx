@@ -69,9 +69,13 @@ export default function App(){
    });
   }
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const l=new Lenis({anchors:true});l.on("scroll",ScrollTrigger.update);const t=s=>l.raf(s*1000);gsap.ticker.add(t);
+  const l=new Lenis({anchors:true,lerp:.085,smoothWheel:true,wheelMultiplier:.95});
+  l.on("scroll",ScrollTrigger.update);
+  const t=s=>l.raf(s*1000);
+  gsap.ticker.add(t);
+  gsap.ticker.lagSmoothing(0);
   const ctx=gsap.context(()=>{gsap.utils.toArray("section h2").forEach(h=>gsap.from(h,{clipPath:"inset(0 100% 0 0)",duration:1,scrollTrigger:{trigger:h,start:"top 85%"}}));
-   gsap.from(".line",{scaleY:0,ease:"none",scrollTrigger:{trigger:"#journey",start:"top 70%",end:"bottom 70%",scrub:true}})});
+   gsap.from(".line",{scaleY:0,ease:"none",scrollTrigger:{trigger:"#journey",start:"top 70%",end:"bottom 70%",scrub:.6}})});
   return()=>{ctx.revert();gsap.ticker.remove(t);l.destroy()};
  },[projectSlug]);
 
