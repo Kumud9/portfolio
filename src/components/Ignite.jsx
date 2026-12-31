@@ -280,4 +280,4 @@ export default function Ignite({children}){const root=useRef(),content=useRef(),
    tl.fromTo(content.current,{autoAlpha:0,filter:"blur(14px)",scale:()=>fit()*.9,transformOrigin:"50% 50%"},{autoAlpha:1,filter:"blur(0px)",scale:()=>fit(),duration:.16,ease:"power2.out"},.8).to({},{duration:.04},.96);
    return()=>{cancelAnimationFrame(id);removeEventListener("resize",size);el.classList.remove("ignite-on");gsap.set(content.current,{clearProps:"all"})}});
   return()=>mm.revert()},[]);
- return <div ref={root} className="ignite"><canvas ref={cv} aria-hidden="true"/><div ref={content} className="ignite-content">{children}</div></div>}
+ return <div><div ref={root} className="ignite"><canvas ref={cv} aria-hidden="true"/><div ref={content} className="ignite-content">{children}</div></div></div>}

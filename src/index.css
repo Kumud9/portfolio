@@ -46,8 +46,37 @@ background:radial-gradient(circle,#EAF5FF 0 3%,transparent 4% 13%,#74D9FF 14% 15
 .ry180{--y:180deg}.ry90{--y:90deg}.ry-90{--y:-90deg}.rx90{--x:90deg}.rx-90{--x:-90deg}
 .ring-spark{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;border:3px solid #74D9FF;opacity:0;pointer-events:none}
 .flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff,#74D9FF 25%,#795BFF 55%,transparent 80%)}
-.realm{position:absolute;inset:0;padding:5.5rem 1rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;background:radial-gradient(ellipse at 50% 0,#2a1a5e,#0B1428 45%,#05070D),repeating-linear-gradient(90deg,#74D9FF10 0 1px,transparent 1px 60px)}
+.realm{position:absolute;inset:0;padding:5.25rem 1.25rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.5rem;overflow-y:auto;background:radial-gradient(ellipse at 50% 0,#2a1a5e,#0B1428 45%,#05070D),repeating-linear-gradient(90deg,#74D9FF10 0 1px,transparent 1px 60px)}
+@media(min-width:1024px){.realm{justify-content:center}}
 .realm-title{font-size:clamp(1.8rem,4vw,3rem);margin:0!important}
+.projects-grid{display:grid;grid-template-columns:1fr;gap:1rem;width:100%;max-width:72rem}
+@media(min-width:640px){.projects-grid{grid-template-columns:repeat(2,1fr);gap:1.15rem}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:repeat(4,1fr);gap:1.25rem}}
+.project-card{display:flex;flex-direction:column;border-radius:1.15rem;overflow:hidden;border:1px solid #74D9FF38;background:linear-gradient(155deg,rgba(11,20,40,.54),rgba(6,9,19,.42));backdrop-filter:blur(12px);text-align:left;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.project-card:hover,.project-card:focus-visible{transform:translateY(-4px);border-color:#74D9FF;box-shadow:0 12px 34px rgba(5,7,13,.8),0 0 26px #287BFF44}
+.project-portal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1.5rem;pointer-events:auto;perspective:1200px;background:rgba(5,7,13,.72);backdrop-filter:blur(10px)}
+.project-portal-card{position:relative;width:min(86vw,340px);height:410px;transform-style:preserve-3d}
+.project-portal-face{position:absolute;inset:0;border-radius:1.25rem;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid rgba(116,217,255,.82);background:linear-gradient(145deg,rgba(24,48,96,.42),rgba(10,16,36,.28));box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 48px rgba(40,123,255,.5),inset 0 0 28px rgba(116,217,255,.22)}
+.project-portal-sheen{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(125deg,rgba(255,255,255,.2) 0%,transparent 38%,rgba(116,217,255,.12) 100%)}
+.project-portal-front{display:flex;flex-direction:column}
+.project-portal-front .project-thumb img{opacity:.88}
+.project-portal-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center}
+.project-portal-seal{width:80px;height:80px;border-radius:50%;margin-bottom:1.25rem;border:1.5px solid #74D9FFaa;background:radial-gradient(circle,rgba(116,217,255,.4),rgba(121,91,255,.22) 55%,transparent 75%);box-shadow:0 0 36px rgba(116,217,255,.5)}
+.project-thumb{position:relative;height:8.5rem;overflow:hidden;border-bottom:1px solid #287BFF33}
+.project-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.project-card:hover .project-thumb img{transform:scale(1.05)}
+.project-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#080d1d 100%)}
+.project-idx{position:absolute;left:.75rem;top:.65rem;z-index:1;font:600 .7rem "JetBrains Mono",monospace;color:#74D9FF;background:rgba(5,7,13,.78);border:1px solid #74D9FF44;border-radius:999px;padding:.2rem .55rem}
+.project-go{position:absolute;right:.75rem;top:.65rem;z-index:1;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:999px;color:#EAF5FF;background:rgba(5,7,13,.78);border:1px solid #287BFF55;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.project-card:hover .project-go{background:#287BFF;border-color:#74D9FF;transform:translate(2px,-2px)}
+.project-body{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.1rem}
+.project-name{font:700 1.2rem/1.2 "Space Grotesk",sans-serif;color:#EAF5FF;transition:color .25s ease}
+.project-card:hover .project-name{color:#74D9FF}
+.project-desc{margin-top:.45rem;margin-bottom:1rem;font-size:.86rem;line-height:1.5;color:#EAF5FFB0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.project-stack{margin-top:auto;padding-top:.85rem;border-top:1px dashed #287BFF33;display:flex;flex-wrap:wrap;gap:.35rem}
+.project-tag{font:.68rem "JetBrains Mono",monospace;color:#74D9FF;background:#05070D99;border:1px solid #74D9FF33;border-radius:.45rem;padding:.18rem .48rem}
+.project-page{min-height:100svh;background:radial-gradient(ellipse at 50% 0,#151e3d 0%,#05070D 52%)}
+.project-hero-frame{width:100%;aspect-ratio:16/9;max-height:460px;border-radius:1.25rem;overflow:hidden;border:1px solid #287BFF55;box-shadow:0 0 44px #287BFF28}
 .banners{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;width:100%;max-width:70rem;flex:1;min-height:0}
 @media(min-width:768px){.banners{grid-template-columns:repeat(4,1fr);gap:1.5rem;max-height:62vh}}
 .banner{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:1rem;text-align:left;overflow:hidden;border:1px solid #74D9FF55;background:linear-gradient(#0B1428,#10103a);clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%);transition:filter .3s}
